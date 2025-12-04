@@ -1,10 +1,19 @@
-FROM nginx:alpine
+FROM node:18-alpine
 
-# Copy the static files to Nginx's default html directory
-COPY public/ /usr/share/nginx/html/
+# Set working directory
+WORKDIR /app
 
-# Expose port 80
-EXPOSE 80
+# Copy package files
+COPY package*.json ./
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Install dependencies
+RUN npm install --production
+
+# Copy application files
+COPY . .
+
+# Expose port 3000
+EXPOSE 3000
+
+# Start the application
+CMD ["node", "app.js"]
