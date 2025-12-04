@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="textInput" placeholder="Enter text">
+    <button id="submitBtn">Click</button>
+    <div id="display"></div>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const text = document.getElementById('textInput').value;
+            
+            fetch(`/submit?text=${encodeURIComponent(text)}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('display').innerText = data.message;
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>
